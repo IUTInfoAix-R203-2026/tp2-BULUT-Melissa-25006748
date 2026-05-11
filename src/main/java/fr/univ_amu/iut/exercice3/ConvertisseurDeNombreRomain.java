@@ -47,6 +47,41 @@ public class ConvertisseurDeNombreRomain {
     //
     // Pour les exceptions : une soustraction est valide seulement pour
     // I avant V/X, X avant L/C, C avant D/M. Tout le reste est invalide.
+    if (chiffreRomain == "I") {
+      total++;
+    }
+
+    if (chiffreRomain == "II") {
+      total += 2;
+    }
+
+    if (chiffreRomain == "III") {
+      total += 3;
+    }
+
+    if (chiffreRomain == "V") {
+      total += 5;
+    }
+
+    if (chiffreRomain == "VI") {
+      total += 6;
+    }
+
+    if (chiffreRomain == "X") {
+      total += 10;
+    }
+
+    if (chiffreRomain == "L") {
+      total += 50;
+    }
+
+    if (chiffreRomain == "C") {
+      total += 100;
+    }
+
+    if (chiffreRomain == "D") {
+      total += 500;
+    }
     return total;
   }
 }
