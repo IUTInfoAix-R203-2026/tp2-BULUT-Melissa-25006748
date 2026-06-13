@@ -36,16 +36,30 @@ public class Robot {
     // TODO exercice 4 : implémenter la rotation horaire.
     // Astuce : profitez de l'ordre NORD → EST → SUD → OUEST → NORD
     // (les valeurs de l'enum sont déjà dans le sens horaire).
+    Orientation[] valeurs = Orientation.values();
+    int nouvelIndex = (orientation.ordinal() + 1) % 4;
+    this.orientation = valeurs[nouvelIndex];
   }
 
   /** Fait pivoter le robot d'un quart de tour vers sa gauche (sens antihoraire). */
   public void tournerAGauche() {
     // TODO exercice 4 : implémenter la rotation antihoraire.
+    Orientation[] valeurs = Orientation.values();
+    int nouvelIndex = (orientation.ordinal() + 3) % 4;
+    this.orientation = valeurs[nouvelIndex];
   }
 
   /** Avance le robot d'une case dans la direction de son orientation courante. */
   public void avancer() {
     // TODO exercice 4 : implémenter le déplacement d'une case.
     // NORD → y+1, EST → x+1, SUD → y-1, OUEST → x-1
+    int x = position.x();
+    int y = position.y();
+    switch (orientation) {
+      case NORD -> this.position = new Position(x, y + 1);
+      case EST -> this.position = new Position(x + 1, y);
+      case SUD -> this.position = new Position(x, y - 1);
+      case OUEST -> this.position = new Position(x - 1, y);
+    }
   }
 }
