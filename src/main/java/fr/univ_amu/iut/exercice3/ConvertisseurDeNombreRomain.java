@@ -47,41 +47,54 @@ public class ConvertisseurDeNombreRomain {
     //
     // Pour les exceptions : une soustraction est valide seulement pour
     // I avant V/X, X avant L/C, C avant D/M. Tout le reste est invalide.
-    if (chiffreRomain == "I") {
-      total++;
-    }
 
-    if (chiffreRomain == "II") {
-      total += 2;
-    }
-
-    if (chiffreRomain == "III") {
-      total += 3;
-    }
-
-    if (chiffreRomain == "V") {
-      total += 5;
-    }
-
-    if (chiffreRomain == "VI") {
-      total += 6;
-    }
-
-    if (chiffreRomain == "X") {
-      total += 10;
-    }
-
-    if (chiffreRomain == "L") {
-      total += 50;
-    }
-
-    if (chiffreRomain == "C") {
-      total += 100;
-    }
-
-    if (chiffreRomain == "D") {
-      total += 500;
+    for (int i = 0; i < chiffreRomain.length(); i++) {
+      char courant = chiffreRomain.charAt(i);
+      int valeurCourante = valeurDe(courant);
+      if (i < chiffreRomain.length() - 1) {
+        char suivant = chiffreRomain.charAt(i + 1);
+        int valeurSuivante = valeurDe(suivant);
+        if (valeurCourante < valeurSuivante) {
+          verifierSoustractionValide(courant, suivant);
+          total -= valeurCourante;
+        } else {
+          total += valeurCourante;
+        }
+      } else {
+        total += valeurCourante;
+      }
     }
     return total;
+  }
+
+  private int valeurDe(char c) {
+    switch (c) {
+      case 'I':
+        return 1;
+      case 'V':
+        return 5;
+      case 'X':
+        return 10;
+      case 'L':
+        return 50;
+      case 'C':
+        return 100;
+      case 'D':
+        return 500;
+      case 'M':
+        return 1000;
+      default:
+        throw new IllegalArgumentException("Symbole inconnu : " + c);
+    }
+  }
+
+  private void verifierSoustractionValide(char courant, char suivant) {
+    boolean estValide = false;
+    if (courant == 'I' && (suivant == 'V' || suivant == 'X')) estValide = true;
+    if (courant == 'X' && (suivant == 'L' || suivant == 'C')) estValide = true;
+    if (courant == 'C' && (suivant == 'D' || suivant == 'M')) estValide = true;
+    if (!estValide) {
+      throw new IllegalArgumentException("Soustraction invalide : " + courant + suivant);
+    }
   }
 }
